@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Denusy | Personalização Premium</title>
+    <!-- FontAwesome para Ícones -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;500;600;700&display=swap" rel="stylesheet">
+    <!-- CSS Local -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Container das notificações flutuantes profissionais -->
+    <div class="toast-container" id="toast-container"></div>
+
+    <!-- Modal de Confirmação customizado (substitui o confirm nativo) -->
+    <div class="modal-confirma" id="modal-confirma-excluir">
+        <div class="box-confirma">
+            <h3><i class="fa-solid fa-triangle-exclamation"></i> Confirmar Exclusão</h3>
+            <p>Você tem certeza que deseja deletar este item permanentemente do portfólio da Denusy?</p>
+            <div class="botoes-confirma">
+                <button class="btn-c-sim" id="confirmar-sim">Sim, Excluir</button>
+                <button class="btn-c-nao" id="confirmar-nao">Cancelar</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- HEADER / NAVEGAÇÃO -->
+    <header>
+        <div class="nav-container">
+            <a href="#" class="logo">DENUSY<span>.</span></a>
+            <button class="menu-toggle" id="mobile-menu-btn"><i class="fa-solid fa-bars"></i></button>
+            <nav class="nav-menu" id="nav-menu">
+                <ul class="nav-links">
+                    <li><a href="#" class="active">Início</a></li>
+                    <li><a href="#sobre">Sobre</a></li>
+                    <li><a href="#portfolio">Portfólio</a></li>
+                </ul>
+                <button class="admin-btn" id="btn-painel"><i class="fa-solid fa-lock"></i> Painel Admin</button>
+            </nav>
+        </div>
+    </header>
+
+    <!-- HERO SECTION -->
+    <section class="hero">
+        <div class="hero-content container">
+            <span class="hero-subtitle">Estilo & Exclusividade</span>
+            <h1>Gravações a Laser <span>Premium</span></h1>
+            <p>Personalização de alto padrão para joias, copos térmicos e acessórios. Transformamos objetos comuns em memórias eternas.</p>
+            <div class="hero-buttons">
+                <a href="#portfolio" class="btn-principal">Ver Portfólio</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- SEÇÃO SOBRE -->
+    <section class="sobre-section" id="sobre">
+        <div class="container grid-2">
+            <div class="sobre-texto">
+                <span class="tagline">Quem Somos</span>
+                <h2>Tecnologia de ponta e acabamento impecável</h2>
+                <p>Na Denusy, somos especialistas em eternizar identidades. Utilizando maquinário de fibra óptica e laser de alta precisão, entregamos gravações detalhadas em metais, inox, acrílicos e couro.</p>
+            </div>
+            <div class="sobre-stats">
+                <div class="stat-box">
+                    <h3>+1000</h3>
+                    <p>Itens gravados e entregues com perfeição.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- PORTFÓLIO -->
+    <section class="produtos-section" id="portfolio">
+        <div class="container">
+            <div class="secao-titulo">
+                <h2>Nosso Portfólio</h2>
+                <p>Últimos trabalhos desenvolvidos com máxima precisão</p>
+            </div>
+            <div class="produtos-grid" id="grid-produtos">
+                <div class="loading">Carregando portfólio premium...</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- MODAL DO ADMINISTRADOR -->
+    <div class="modal-admin" id="modalAdmin">
+        <div class="modal-conteudo">
+            <span class="fechar-modal" id="btn-fechar-modal">&times;</span>
+            
+            <!-- FORMULÁRIO DE LOGIN -->
+            <div id="area-login">
+                <h2><i class="fa-solid fa-shield-halved"></i> Login Administrativo</h2>
+                <form id="form-login">
+                    <div class="form-group">
+                        <label for="login-email">E-mail Cadastrado</label>
+                        <input type="email" id="login-email" placeholder="admin@denusy.com" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="login-senha">Senha</label>
+                        <input type="password" id="login-senha" placeholder="******" required>
+                    </div>
+                    <button type="submit" class="btn-salvar" id="btn-entrar">Entrar no Painel</button>
+                </form>
+            </div>
+
+            <!-- FORMULÁRIO DE CADASTRO + LISTA DE EXCLUSÃO -->
+            <div id="area-cadastro" style="display: none; max-height: 75vh; overflow-y: auto; padding-right: 5px;">
+                <h2><i class="fa-solid fa-layer-group"></i> Adicionar ao Portfólio</h2>
+                <form id="form-produto">
+                    <div class="form-group">
+                        <label for="titulo">Título do Trabalho</label>
+                        <input type="text" id="titulo" placeholder="Ex: Copo Stanley Total Gold" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="foto-arquivo">Selecione a Imagem do Produto</label>
+                        <input type="file" id="foto-arquivo" accept="image/*" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="descricao">Detalhes da Personalização</label>
+                        <textarea id="descricao" rows="3" placeholder="Descreva os detalhes..." required></textarea>
+                    </div>
+                    <button type="submit" class="btn-salvar" id="btn-enviar-form">Publicar Item</button>
+                </form>
+
+                <!-- Lista de Exclusão por Título -->
+                <div class="lista-excluir">
+                    <h3><i class="fa-solid fa-trash-can"></i> Gerenciar / Excluir Itens</h3>
+                    <div id="container-lista-excluir">
+                        <p style="color: #666; font-size: 13px;">Carregando lista...</p>
+                    </div>
+                </div>
+
+                <button type="button" class="btn-secundario" id="btn-logout" style="width:100%; margin-top:20px; padding:10px; font-size:12px;">Sair da Conta</button>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- RODAPÉ -->
+    <footer>
+        <div class="container copyright">
+            &copy; 2026 Denusy Personalizações. Todos os direitos reservados.
+        </div>
+    </footer>
+
+    <script type="module" src="script.js"></script>
+</body>
+</html>
